@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Paradise Wedding | Photography & Videography</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --maroon: #58111A;
+      --gold: #D4AF37;
+      --gold-dark: #B59226;
+      --ivory: #FFFDF9;
+      --text-dark: #2B2B2B;
+      --text-light: #5A5A5A;
+      --card-bg: #FFFFFF;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--ivory);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: var(--font-heading);
+    }
+
+    /* Sticky Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background-color: var(--maroon);
+      color: #FFFFFF;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .navbar .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(88, 17, 26, 0.7), rgba(88, 17, 26, 0.7)), 
+                  url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #FFFFFF;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      color: var(--gold);
+      margin-bottom: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 25px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-btn {
+      background-color: var(--gold);
+      color: var(--maroon);
+      padding: 12px 32px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background 0.3s;
+    }
+
+    .hero-btn:hover {
+      background-color: var(--gold-dark);
+      color: #FFFFFF;
+    }
+
+    /* Container */
+    .section-container {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      color: var(--maroon);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 40px;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* About Section */
+    .about-content {
+      background-color: var(--card-bg);
+      padding: 40px;
+      border-radius: 12px;
+      border-left: 5px solid var(--gold);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .about-content h3 {
+      color: var(--maroon);
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    /* Packages Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #EAEAEA;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card.featured {
+      border: 2px solid var(--gold);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--gold);
+      color: var(--maroon);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-content {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card h3 {
+      color: var(--maroon);
+      font-size: 1.25rem;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .price {
+      font-size: 1.35rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .features {
+      list-style: none;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .features li {
+      padding: 6px 0;
+      border-bottom: 1px solid #F0F0F0;
+    }
+
+    .features li.highlight {
+      font-weight: 600;
+      background-color: #FFFDF0;
+      padding-left: 4px;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      background-color: var(--maroon);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: var(--gold);
+      color: var(--maroon);
+    }
+
+    /* Gallery Section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gallery-img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 8px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #FFFFFF;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* Stats Section */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .stat-card {
+      background: var(--maroon);
+      color: var(--gold);
+      padding: 30px 20px;
+      border-radius: 10px;
+    }
+
+    .stat-card h2 {
+      font-size: 2.8rem;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .stat-card p {
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Enquiry Form */
+    .form-container {
+      background-color: var(--card-bg);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      max-width: 600px;
+      margin: 0 auto;
+      border: 1px solid #EAEAEA;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #CCC;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: var(--font-body);
+    }
+
+    .form-btn {
+      width: 100%;
+      background-color: var(--maroon);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .form-btn:hover {
+      background-color: var(--gold);
+      color: var(--maroon);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .contact-info {
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid #EAEAEA;
+    }
+
+    .contact-info h3 {
+      color: var(--maroon);
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    /* Floating Buttons */
+    .floating-btns {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1500;
+    }
+
+    .float-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .whatsapp-btn {
+      background-color: #25D366;
+    }
+
+    .call-btn {
+      background-color: var(--maroon);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="#" class="logo">PHOTO PARADISE WEDDING</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#enquiry">Enquire</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <h1>Preserving Eternal Moments</h1>
+    <p>25 Years of Capturing Love, Royalty, and Unforgettable Traditions</p>
+    <a href="#packages" class="hero-btn">View Packages</a>
+  </header>
+
+  <section id="about" class="section-container">
+    <h2 class="section-title">Our Legacy</h2>
+    <p class="section-subtitle">25 Years of Excellence</p>
+    <div class="about-content">
+      <h3>Crafting Stories Since 1999</h3>
+      <p>For over a quarter of a century, Photo Paradise Wedding has been trusted by hundreds of families to document their most cherished occasions. We blend traditional aesthetic sensibilities with modern techniques to tell your unique wedding narrative.</p>
+    </div>
+  </section>
+
+  <section id="packages" class="section-container">
+    <h2 class="section-title">Wedding Packages</h2>
+    <p class="section-subtitle">Choose the perfect tier for your special celebration</p>
+
+    <div class="pricing-grid">
+      
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="Silver Package">
+        <div class="card-content">
+          <h3>Silver</h3>
+          <div class="price">₹45,000</div>
+          <ul class="features">
+            <li>✓ 1 Traditional Photographer</li>
+            <li>✓ 1 Traditional Videographer</li>
+            <li>✓ 1-Day Event Coverage</li>
+            <li>✓ Edited Digital Gallery</li>
+          </ul>
+          <a href="#enquiry" onclick="preselectPackage('Silver - ₹45,000')" class="btn">Book This</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Gold Package">
+        <div class="card-content">
+          <h3>Gold</h3>
+          <div class="price">₹85,000</div>
+          <ul class="features">
+            <li>✓ 1 Candid Photographer</li>
+            <li>✓ 1 Traditional Photographer</li>
+            <li>✓ 1 Traditional Videographer</li>
+            <li>✓ Premium Photo Album</li>
+          </ul>
+          <a href="#enquiry" onclick="preselectPackage('Gold - ₹85,000')" class="btn">Book This</a>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <img class="card-img" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="Platinum Package">
+        <span class="badge">Most Popular</span>
+        <div class="card-content">
+          <h3>Platinum</h3>
+          <div class="price">₹1,45,000</div>
+          <ul class="features">
+            <li>✓ 2 Candid Photographers</li>
+            <li>✓ 1 Traditional Videographer</li>
+            <li>✓ Pre-Wedding Shoot</li>
+            <li>✓ 2 Luxury Photo Albums</li>
+          </ul>
+          <a href="#enquiry" onclick="preselectPackage('Platinum - ₹1,45,000')" class="btn">Book This</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="Diamond Package">
+        <div class="card-content">
+          <h3>Diamond</h3>
+          <div class="price">₹2,10,000</div>
+          <ul class="features">
+            <li>✓ Full Cinematic Team</li>
+            <li class="highlight">✈ Drone Aerial Coverage</li>
+            <li>✓ Pre-Wedding Session</li>
+            <li>✓ 2 Premium Leather Albums</li>
+          </ul>
+          <a href="#enquiry" onclick="preselectPackage('Diamond - ₹2,10,000')" class="btn">Book This</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img class="card-img" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=600&q=80" alt="Royal Package">
+        <div class="card-content">
+          <h3>Royal</h3>
+          <div class="price">₹2,95,000</div>
+          <ul class="features">
+            <li>✓ Complete Luxury Crew</li>
+            <li class="highlight">✈ 4K Drone Photo & Video</li>
+            <li>✓ Engagement & Pre-Wedding</li>
+            <li>✓ 3 Custom Albums + Family Prints</li>
+          </ul>
+          <a href="#enquiry" onclick="preselectPackage('Royal - ₹2,95,000')" class="btn">Book This</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="gallery" class="section-container">
+    <h2 class="section-title">Portfolio Gallery</h2>
+    <p class="section-subtitle">Moments captured with beauty and perfection</p>
+
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" class="gallery-img" onclick="openLightbox(this.src)" alt="Gallery Image 1">
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" class="gallery-img" onclick="openLightbox(this.src)" alt="Gallery Image 2">
+      <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80" class="gallery-img" onclick="openLightbox(this.src)" alt="Gallery Image 3">
+      <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=500&q=80" class="gallery-img" onclick="openLightbox(this.src)" alt="Gallery Image 4">
+      <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=500&q=80" class="gallery-img" onclick="openLightbox(this.src)" alt="Gallery Image 5">
+      <img src="https://images.unsplash.com/photo-1544078751-58fee2d8a03b?auto=format&fit=crop&w=500&q=80" class="gallery-img" onclick="openLightbox(this.src)" alt="Gallery Image 6">
+      <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=500&q=80" class="gallery-img" onclick="openLightbox(this.src)" alt="Gallery Image 7">
+      <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=500&q=80" class="gallery-img" onclick="openLightbox(this.src)" alt="Gallery Image 8">
+      <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=500&q=80" class="gallery-img" onclick="openLightbox(this.src)" alt="Gallery Image 9">
+      <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=500&q=80" class="gallery-img" onclick="openLightbox(this.src)" alt="Gallery Image 10">
+    </div>
+  </section>
+
+  <section class="section-container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h2>25+</h2>
+        <p>Years Experience</p>
+      </div>
+      <div class="stat-card">
+        <h2>1,200+</h2>
+        <p>Weddings Covered</p>
+      </div>
+      <div class="stat-card">
+        <h2>100%</h2>
+        <p>Happy Couples</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="enquiry" class="section-container">
+    <h2 class="section-title">Send An Enquiry</h2>
+    <p class="section-subtitle">Fill in the details below to request a booking via WhatsApp</p>
+
+    <div class="form-container">
+      <form onsubmit="sendToWhatsApp(event)">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required placeholder="Your Name">
+        </div>
+        <div class="form-group">
+          <label for="date">Event Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+          <label for="packageSelect">Selected Package</label>
+          <select id="packageSelect" required>
+            <option value="">Choose a Package</option>
+            <option value="Silver - ₹45,000">Silver - ₹45,000</option>
+            <option value="Gold - ₹85,000">Gold - ₹85,000</option>
+            <option value="Platinum - ₹1,45,000">Platinum - ₹1,45,000</option>
+            <option value="Diamond - ₹2,10,000">Diamond - ₹2,10,000</option>
+            <option value="Royal - ₹2,95,000">Royal - ₹2,95,000</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Additional Details</label>
+          <textarea id="message" rows="3" placeholder="Venue, special requests, etc."></textarea>
+        </div>
+        <button type="submit" class="form-btn">Submit Enquiry via WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact" class="section-container">
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-subtitle">Visit our studio or reach out directly</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Photo Paradise Wedding</h3>
+        <p><strong>Address:</strong> No 68, 1st Cross St, Chinmaya Nagar, Kumaran Nagar, Virugambakkam, Chennai, Tamil Nadu 600092</p>
+        <p><strong>Phone:</strong> +91 98844 88778</p>
+        <p><strong>Email:</strong> info@photoparadisewedding.com</p>
+        <p><strong>Hours:</strong> Mon - Sun: 9:00 AM - 8:00 PM</p>
+      </div>
+      <div class="map-container">
+        <iframe src="http://googleusercontent.com/maps.google.com/2" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">×</span>
+    <img id="lightbox-img" src="" alt="Enlarged View">
+  </div>
+
+  <div class="floating-btns">
+    <a href="https://wa.me/919884488778" target="_blank" class="float-btn whatsapp-btn" title="Chat on WhatsApp">💬</a>
+    <a href="tel:+919884488778" class="float-btn call-btn" title="Call Us">📞</a>
+  </div>
+
+  <script>
+    function preselectPackage(packageName) {
+      document.getElementById('packageSelect').value = packageName;
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const date = document.getElementById('date').value;
+      const pkg = document.getElementById('packageSelect').value;
+      const msg = document.getElementById('message').value;
+
+      const text = `Hello Photo Paradise Wedding! I would like to enquire about a booking.%0A%0A` +
+                   `*Name:* ${encodeURIComponent(name)}%0A` +
+                   `*Event Date:* ${encodeURIComponent(date)}%0A` +
+                   `*Selected Package:* ${encodeURIComponent(pkg)}%0A` +
+                   `*Message:* ${encodeURIComponent(msg)}`;
+
+      window.open(`https://wa.me/919884488778?text=${text}`, '_blank');
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
